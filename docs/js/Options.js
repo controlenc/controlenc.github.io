@@ -2,7 +2,7 @@
 const HTTP_ROOT = '';
 
 //Dirección base de la api
-const API_ROOT = 'http://localhost:8081/api';
+const API_ROOT = 'https://controlenc.cu.ma/api';
 
 //Segundos
 const TOKEN_LEEWAY = 60;
