@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuario</title>
+
+  <script src="../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../css/default.css">
+  <script type="module" src="../../js/main/paginas/sistema/usuario.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main data-bind="template: mode"></main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+<template id="edit">
+  <h1 data-bind="text: title"></h1>
+  <form data-bind="submit: save" class="gridForm">
+    <div>
+      <label for="name">Nombre:</label>
+      <input data-bind="value: name" type="text" id="name" required>
+    </div>
+    <div>
+      <label for="username">Correo:</label>
+      <input data-bind="value: email" type="email" id="username" name="username" required>
+    </div>
+    <div>
+      <label for="password">Contraseña:</label>
+      <input data-bind="value: password" type="password" id="password" name="password" autocomplete="new-password">
+    </div>
+    <div>
+      <label for="roles">Roles:</label>
+      <select id="roles" data-bind="options: allRoles, selectedOptions: userRoles" size="5" multiple="true"
+        required></select>
+    </div>
+
+    <div class="buttonRow">
+      <button data-bind="visible: (canCreate || canUpdate)">Guardar</button>
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </form>
+</template>
+
+<template id="read">
+  <h1>Usuario</h1>
+  <div class="gridForm">
+    <div>
+      <div>Nombre:</div>
+      <div data-bind="text: name"></div>
+    </div>
+    <div>
+      <div>Correo:</div>
+      <div data-bind="text: email"></div>
+    </div>
+    <div>
+      <div>Roles:</div>
+      <ul data-bind="foreach: userRoles" style="padding: 0; margin: 0; list-style: none;">
+        <li data-bind="text: $data"></li>
+      </ul>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </div>
+</template>
+
+</html>

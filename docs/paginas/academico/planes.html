@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes</title>
+
+  <script src="../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../css/default.css">
+  <script type="module" src="../../js/main/paginas/academico/planes.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+
+  <main>
+    <h1>Planes</h1>
+    <select data-bind="
+      options: ofertas, 
+      optionsText: 'nombre', 
+      value: oferta, optionsCaption: 'Elija una oferta academica'">
+    </select>
+    <div data-bind='visible: oferta' class="navList">
+      <h2 data-bind="text: 'Planes de ' + oferta()?.nombre"></h2>
+      <header>
+        <form data-bind="submit: search">
+          <input data-bind="value: query" type="search" name="query" id="query">
+          <input data-bind="checked: archived" type="checkbox" title="Archivados">
+          <button>Buscar</button>
+        </form>
+        <div>
+          <button data-bind="enable: prev, click: goPrev">&lt;</button>
+          <button data-bind="enable: next, click: goNext">&gt;</button>
+        </div>
+        <button data-bind="click: create, visible: canCreate">+</button>
+      </header>
+      <nav>
+        <ul data-bind="foreach: planes">
+          <li>
+            <a data-bind="attr: {'href': 'plan.html?ofertaId='+ofertaId+'&planId='+id}, text: nombre"></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+</body>

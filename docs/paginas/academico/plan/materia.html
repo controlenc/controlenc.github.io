@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materias en Nivel de Plan de Estudios</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/academico/plan/materia.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+
+  <main data-bind="template: mode"></main>
+
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+<template id="edit">
+  <h1 data-bind="text: title"></h1>
+  <form data-bind="submit: save" class="gridForm">
+    <div data-bind="if: id===null">
+      <label for="materia">Materia:</label>
+      <select id="materia" data-bind="
+        options: materias, 
+        optionsValue: 'id',
+        optionsText: 'nombre',
+        value: materiaId, 
+        optionsCaption: 'Elija la materia'" required>
+      </select>
+    </div>
+    <div data-bind="if: id!==null">
+      <div>Materia:</div>
+      <div data-bind="text: nombre"></div>
+    </div>
+    <div>
+      <label for="horas">Horas:</label>
+      <input data-bind="value: horas" type="number" id="horas" min='0.0' required>
+    </div>
+    <div>
+      <label for="creditos">Creditos:</label>
+      <input data-bind="value: creditos" type="number" id="creditos" min='0.0' required>
+    </div>
+    <div>
+      <label for="prelacion">Prelacion:</label>
+      <select id="prelacion" data-bind="
+        options: prelaciones, 
+        optionsValue: 'id',
+        optionsText: 'nombre',
+        value: prelacion, 
+        optionsCaption: 'Prelacion'">
+      </select>
+    </div>
+    <div>
+      <label for="electiva">Electiva:</label>
+      <input data-bind="checked: electiva" type="checkbox" id="electiva" name="electiva">
+    </div>
+    <div class="buttonRow">
+      <button data-bind="visible: (canCreate || canUpdate)">Guardar</button>
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </form>
+</template>
+
+<template id="read">
+  <h1 data-bind="text: title"></h1>
+  <div class="gridForm">
+    <div>
+      <div>Materia:</div>
+      <div data-bind="text: nombre"></div>
+    </div>
+    <div>
+      <div>Horas:</div>
+      <div data-bind="text: horas"></div>
+    </div>
+    <div>
+      <div>Creditos:</div>
+      <div data-bind="text: creditos"></div>
+    </div>
+    <div>
+      <div>Prelacion:</div>
+      <div data-bind="text: prelaciones().find(v=>v.id==prelacion())?.nombre ?? 'Ninguna'"></div>
+    </div>
+    <div>
+      <div>Electiva:</div>
+      <div data-bind="text: electiva() ? 'Si' : 'No'"></div>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </div>
+</template>
+
+</html>

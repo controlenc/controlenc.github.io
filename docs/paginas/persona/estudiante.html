@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudiante</title>
+
+  <script src="../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../css/default.css">
+  <script type="module" src="../../js/main/paginas/persona/estudiante.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main data-bind="template: mode"></main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+<template id="edit">
+  <h1 data-bind="text: title"></h1>
+  <form data-bind="submit: save" class="gridForm">
+    <div>
+      <label for="nombre">Documento:</label>
+      <input data-bind="value: documentoId" type="text" id="documentoId" required>
+    </div>
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input data-bind="value: nombre" type="text" id="nombre" required>
+    </div>
+    <div>
+      <label for="telefono">Telefonos:</label>
+      <form data-bind="submit: addTelefono"
+        style="display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 0.25rem;">
+        <input data-bind="value: telefono" type="tel" id="telefono" placeholder="Agregar telefono nuevo"
+          pattern="[0-9]{7,16}" required>
+        <button>+</button>
+        <!-- ko foreach: telefonos -->
+        <a data-bind="attr: {href:`tel:${$data}`} ,text: $data"></a>
+        <button data-bind="click: ()=>$root.delTelefono($index())">-</button>
+        <!-- /ko -->
+      </form>
+    </div>
+    <div>
+      <label for="correo">Correos:</label>
+      <form data-bind="submit: addCorreo" style="display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 0.25rem;">
+        <input data-bind="value: correo" type="email" id="correo" placeholder="Agregar correo nuevo"
+          required><button>+</button>
+        <!-- ko foreach: correos -->
+        <a data-bind="attr: {href:`mailto:${$data}`} ,text: $data"></a>
+        <button data-bind="click: ()=>$root.delCorreo($index())">-</button>
+        <!-- /ko -->
+      </form>
+    </div>
+    <div>
+      <label for="archived">Archivado:</label>
+      <input data-bind="checked: archived" type="checkbox" id="archived" name="archived">
+    </div>
+    <div class="buttonRow">
+      <button data-bind="visible: (canCreate || canUpdate)">Guardar</button>
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </form>
+  <div data-bind="if: canReadInscripciones || canCreateInscripciones">
+    <h2>Inscripciones</h2>
+    <div class="boxContainer">
+      <ul data-bind="foreach: inscripciones" style="padding: 0; list-style: none;">
+        <li>
+          <details name="ofertas">
+            <summary data-bind="text: nombre" style="line-height: 2rem; cursor: pointer;"></summary>
+            <ul data-bind="foreach: planes" style="padding-left: 1rem; list-style: none;">
+              <li>
+                <details name="planes">
+                  <summary data-bind="text: nombre" style="line-height: 2rem; cursor: pointer;"></summary>
+                  <ul data-bind="foreach: inscripciones" style="padding-left: 1rem; list-style: none;">
+                    <li>
+                      <a data-bind="attr:{href:`estudiante/inscripcion.html?estudianteId=${estudianteId}&inscripcionId=${id}`}, text: periodo"
+                        style="display: flex; height: 2rem; align-items: center;">
+                      </a>
+                    </li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+      <div data-bind="if: canCreateInscripciones">
+        <button title='Inscribir' style='display: block; margin-left: auto;'
+          data-bind="click: ()=>window.location=`estudiante/inscribir.html?estudianteId=${id}`">+</button>
+      </div>
+    </div>
+  </div>
+</template>
+<template id="read">
+  <h1 data-bind="text: title"></h1>
+  <div class="gridForm">
+    <div>
+      <div>Documento:</div>
+      <div data-bind="text: documentoId"></div>
+    </div>
+    <div>
+      <div>Nombre:</div>
+      <div data-bind="text: nombre"></div>
+    </div>
+    <div>
+      <div>Telefonos:</div>
+      <div>
+        <!-- ko foreach: telefonos -->
+        <a data-bind="attr: {href:`tel:${$data}`} ,text: `${$data},`"></a>
+        <!-- /ko -->
+      </div>
+    </div>
+    <div>
+      <div>Correos:</div>
+      <div>
+        <!-- ko foreach: correos -->
+        <a data-bind="attr: {href:`mailto:${$data}`} ,text: `${$data},`"></a>
+        <!-- /ko -->
+      </div>
+    </div>
+    <div>
+      <div>Archivado:</div>
+      <div data-bind="text: archived() ? 'Si' : 'No' "></div>
+    </div>
+    <div>
+      <div style="align-self: start; padding-block: 0.5rem;">Inscripciones:</div>
+      <ul data-bind="foreach: getNombresInscripciones()" style="margin: 0;padding: 0;list-style: none;">
+        <!-- ko if: $root.canReadInscripciones -->
+        <li>
+          <a data-bind="attr:{href:`estudiante/inscripcion.html?estudianteId=${datos.estudianteId}&inscripcionId=${datos.id}`}, text: nombre"
+            style="display: flex; height: 2rem; align-items: center;">
+          </a>
+        </li>
+        <!-- /ko -->
+        <!-- ko ifnot: $root.canReadInscripciones -->
+        <li data-bind="text: nombre" style="padding-block: 0.5rem;"></li>
+        <!-- /ko -->
+      </ul>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </div>
+</template>
+
+</html>

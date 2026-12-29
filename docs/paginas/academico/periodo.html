@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodo</title>
+
+  <script src="../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../css/default.css">
+  <script type="module" src="../../js/main/paginas/academico/periodo.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+
+  <main data-bind="template: mode"></main>
+
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+<datalist id="personas" data-bind="foreach: personas">
+  <option data-bind="attr: {value:nombre}"></option>
+</datalist>
+
+<template id="edit">
+  <h1 data-bind="text: title"></h1>
+  <form data-bind="submit: save" class="gridForm">
+    <div>
+      <label for="nombre">Nombre:</label>
+      <input data-bind="value: nombre" type="text" id="nombre" required>
+    </div>
+    <div>
+      <label for="fechaInicio">Fecha de Inicio:</label>
+      <input data-bind="value: fechaInicio" type="date" id="fechaInicio" required>
+    </div>
+    <div>
+      <label for="fechaFin">Fecha de Final:</label>
+      <input data-bind="value: fechaFin" type="date" id="fechaFin" required>
+    </div>
+    <div>
+      <label for="archived">Archivado:</label>
+      <input data-bind="checked: archived" type="checkbox" id="archived" name="archived">
+    </div>
+    <div data-bind='if: id' class="fullWidth">
+      <span class="label">Profesores:</span>
+    </div>
+    <div data-bind='if: id' class="fullWidth">
+      <div class="fullWidth" id="profesores"
+        style="display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem; grid-auto-rows: 1fr; align-items: center;">
+        <div>Materia</div>
+        <div>Profesor</div>
+        <div>Asistente</div>
+        <!-- ko foreach: materias -->
+        <div data-bind="text: nombre"></div>
+        <select style='max-width: 32ch;' id="profesor" data-bind="
+          optionsCaption: 'Elija profesor',
+          optionsText: 'nombre',
+          optionsValue: 'id',
+          options: profesores, 
+          value: profesor,
+          style: { 'background-color': isDirty() ? 'rgb(255 255 128)' : 'white' }">
+        </select>
+        <input style='max-width: 32ch;' placeholder="Elija asistente" list="personas" id="asistente"
+          data-bind="value: asistente, style: { 'background-color': isDirty() ? 'rgb(255 255 128)' : 'white' }">
+        <!-- /ko -->
+      </div>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="visible: (canCreate || canUpdate)">Guardar</button>
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </form>
+</template>
+
+<template id="read">
+  <h1 data-bind="text: title"></h1>
+  <div class="gridForm">
+    <div>
+      <div>Nombre:</div>
+      <div data-bind="text: nombre"></div>
+    </div>
+    <div>
+      <div>Fecha de Inicio:</div>
+      <div
+        data-bind="text: (new Date(fechaInicio())).toLocaleDateString('es',{day: 'numeric', month:'long', year: 'numeric'})">
+      </div>
+    </div>
+    <div>
+      <div>Fecha de Final:</div>
+      <div
+        data-bind="text: (new Date(fechaFin())).toLocaleDateString('es',{day: 'numeric', month:'long', year: 'numeric'})">
+      </div>
+    </div>
+    <div>
+      <div>Archivado:</div>
+      <div data-bind="text: archived() ? 'Si' : 'No' "></div>
+    </div>
+    <div data-bind='if: id' class="fullWidth">
+      <span class="label">Profesores:</span>
+    </div>
+    <div data-bind='if: id' class="fullWidth">
+      <div class="fullWidth" id="profesores"
+        style="display: grid; grid-template-columns: 1fr auto auto; gap: 0.25rem; grid-auto-rows: 1fr; align-items: center; width: 100%;">
+        <div>Materia</div>
+        <div>Profesor</div>
+        <div>Asistente</div>
+        <!-- ko foreach: materias -->
+        <div data-bind="text: nombre"></div>
+        <div data-bind="text: profesores().find(v=>v.id==profesor())?.nombre ?? 'Ninguno'"></div>
+        <div data-bind="text: asistente() ? asistente : 'Ninguno'"></div>
+        <!-- /ko -->
+      </div>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="click: remove, visible: canDelete">Borrar</button>
+      <button data-bind="click: cancel">Cancelar</button>
+    </div>
+  </div>
+</template>
+
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripciones</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/inscripciones/inscripciones.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Inscripciones</h1>
+    <form data-bind="submit: report" class="gridForm">
+      <div class="fullWidth">
+        <select id="oferta" data-bind="
+        optionsCaption: 'Elija una oferta academica',
+        optionsText: 'nombre',
+        options: ofertas,
+        value: oferta" required>
+        </select>
+      </div>
+      <div data-bind="if: oferta" class="fullWidth">
+        <select style="margin-top: 1rem;" data-bind="
+        optionsCaption: 'Elija una plan de estudios',
+        optionsText: 'nombre', 
+        options: oferta()?.planes,
+        value: plan" required>
+        </select>
+      </div>
+      <div data-bind="if: plan" class="fullWidth">
+        <select style="margin-top: 1rem;" data-bind="
+        optionsCaption: 'Elija una inscripcion',
+        optionsText: 'periodo', 
+        options: plan()?.inscripciones,
+        value: inscripcion" required>
+        </select>
+      </div>
+      <div class="buttonRow" data-bind="if: inscripcion">
+        <button type="submit" data-bind="disable: unidades">Generar</button>
+      </div>
+    </form>
+    <div data-bind="visible: unidades" class="boxContainer" style="margin-top: 1rem;">
+      <div style="display: grid; gap: 1rem; margin: 1rem;">
+        <div style="display: flex; justify-content: space-between;">
+          <span data-bind="text: `Nombre: ${$root.estudiante()?.nombre}`"></span>
+          <span data-bind="text: `Periodo: ${$root.inscripcion()?.periodo}`"></span>
+        </div>
+        <div data-bind="text: `Documento: ${$root.estudiante()?.documentoId}`"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Unidad Curricular</th>
+              <th>Créditos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ko foreach: unidades() -->
+            <tr>
+              <td data-bind="text: nombre"></td>
+              <td data-bind="text: (retirada ? 'R' : creditos)"></td>
+            </tr>
+            <!-- /ko -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <td>TOTAL CRÉDITOS INSCRITOS</td>
+              <td data-bind="text: total()"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <csv-blob params="{csv: csv(), name: csvName()}" style="margin: 1rem;"></csv-blob>
+    </div>
+  </main>
+
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>

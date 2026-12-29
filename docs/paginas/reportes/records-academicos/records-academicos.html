@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Récords Academicos</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/records-academicos/records-academicos.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Récords Academicos</h1>
+    <form data-bind="submit: report" class="gridForm">
+      <div class="fullWidth">
+        <select id="oferta" data-bind="
+        optionsCaption: 'Elija una oferta academica',
+        optionsText: 'nombre',
+        options: ofertas,
+        value: oferta" required>
+        </select>
+      </div>
+      <div data-bind="if: oferta" class="fullWidth">
+        <select style="margin-top: 1rem;" data-bind="
+        optionsCaption: 'Elija una plan de estudios',
+        optionsText: 'nombre', 
+        options: oferta()?.planes,
+        value: plan" required>
+        </select>
+      </div>
+      <div class="buttonRow" data-bind="if: plan">
+        <label for="round">Redondear</label><input id="round" type="checkbox" data-bind="checked: round, disable: records">
+        <button type="submit" data-bind="disable: records">Generar</button>
+      </div>
+    </form>
+    <div data-bind="visible: records" class="boxContainer" style="margin-top: 1rem;">
+      <div style="display: grid; gap: 1rem; margin: 1rem;">
+        <h2 data-bind="text: estudiante()?.nombre"></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Periodo</th>
+              <th>Unidad Curricular</th>
+              <th>Calif.</th>
+              <th>Aprobada</th>
+              <th>Créditos</th>
+              <th>Créditos electivos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ko foreach: records -->
+            <tr>
+              <td data-bind="text: documentoId"></td>
+              <td data-bind="text: periodo"></td>
+              <td data-bind="text: materia"></td>
+              <td data-bind="text: calificacion"></td>
+              <td data-bind="text: (retirada ? 'R' : (calificacion>=10 ? 'S' : 'N'))"></td>
+              <td data-bind="text: electiva ? 0 : creditos"></td>
+              <td data-bind="text: electiva ? creditos : 0"></td>
+            </tr>
+            <!-- /ko -->
+          </tbody>
+          <tfoot>
+            <tr>
+              <th></th>
+              <th></th>
+              <th>PROMEDIO</th>
+              <th data-bind="text: total().promedio"></th>
+              <th data-bind="text: total().promedio >= 10 ? 'S' : 'N'"></th>
+              <th data-bind="text: total().creditos"></th>
+              <th data-bind="text: total().electivos"></th>
+            </tr>
+          </tfoot>
+        </table>
+        <csv-blob params="{csv: csv(), name: csvName()}"></csv-blob>
+      </div>
+    </div>
+    
+  </main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>

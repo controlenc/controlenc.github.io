@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscripción</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/persona/estudiante/inscripcion.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main data-bind="template: mode"></main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+<template id="edit">
+  <h1>Materias de la inscripción</h1>
+  <form data-bind="submit: save" class="gridForm">
+    <div><span class="label">Oferta:</span><span data-bind="text: oferta"></span></div>
+    <div><span class="label">Plan:</span><span data-bind="text: plan"></span></div>
+    <div><span class="label">Periodo:</span><span data-bind="text: periodo"></span></div>
+    <div><label for="retirado">Retirado:</label><input name="retirado" type="checkbox" data-bind="checked: retirado">
+    </div>
+    <div class="fullWidth">
+      <span style="align-self: start;" class="label">Materias:</span>
+    </div>
+    <div class="fullWidth">
+      <div data-bind="foreach: niveles" style="display: grid; gap: 0.5rem; flex:1;">
+        <details class="boxContainer" name="nivelesDelPlan">
+          <summary data-bind="text: nombre"></summary>
+          <div data-bind="foreach: materias"
+            style="display: grid; gap:0.25rem; margin-left: 1rem; grid-template-columns: 1fr auto max-content; grid-auto-rows: 1fr">
+            <div data-bind="text: nombre"></div>
+            <div>
+              <div data-bind="if: calificacionEditable()">
+                <input type="number" min="0.00" max="20.00" step="0.01"
+                  data-bind="value: calificacionLocal.calificacion"
+                  style="width: 10ch; margin:auto; text-align: center;">
+              </div>
+              <div data-bind="ifnot: calificacionEditable()">
+                <span
+                  data-bind="text: estaRetirada() ? 'R' : (initState.calificacionLocal?.calificacion ?? initState.calificacionFinal?.calificacion ?? calificacionLocal.calificacion())"
+                  style="width: 10ch; margin:auto; display:flex; justify-content: center;"></span>
+              </div>
+            </div>
+
+            <div style="justify-self: center;">
+              <div data-bind="if: inscribible()">
+                <button data-bind="click: inscribir" type="button">Inscribir</button>
+              </div>
+              <div data-bind="if: retirable()">
+                <button data-bind="click: retirar" type="button">Retirar</button>
+              </div>
+              <div data-bind="if: borrable()">
+                <button data-bind="click: borrar" type="button">Borrar</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="buttonRow">
+      <button data-bind="visible: canUpdate" type="submit">
+        Guardar
+      </button>
+      <button data-bind="visible: isDeletable, click: remove" type="button">
+        Borrar
+      </button>
+      <button data-bind="click: goBack" type="button">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</template>
+<template id="read">
+  <h1>Materias Inscritas</h1>
+  <div class="gridForm">
+    <div>
+      <span class="label">Oferta:</span><span data-bind="text: oferta"></span>
+    </div>
+    <div>
+      <span class="label">Plan:</span><span data-bind="text: plan"></span>
+    </div>
+    <div>
+      <span class="label">Periodo:</span><span data-bind="text: periodo"></span>
+    </div>
+    <div>
+      <span class="label">Retirado:</span><span data-bind="text: retirado() ? 'Si' : 'No'">
+    </div>
+    <div class="fullWidth">
+      <span style="align-self: start;" class="label">Materias:</span>
+    </div>
+    <div class="fullWidth">
+      <div data-bind="foreach: getMateriasInscritas()" style="display: grid; gap: 0.5rem; flex:1;">
+        <details class="boxContainer" name="nivelesDelPlan">
+          <summary data-bind="text: nombre"></summary>
+          <div data-bind="foreach: materias"
+            style="display: grid; gap:0.25rem; margin-left: 1rem; grid-template-columns: 1fr auto; grid-auto-rows: 1fr">
+            <div data-bind="text: nombre"></div>
+            <span
+              data-bind="text: estaRetirada() ? 'Retirada' : (initState.calificacionLocal?.calificacion ?? 'Inscrita')"
+              style="width: 10ch; margin:auto; display:flex; justify-content: center;"></span>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</template>
+
+</html>

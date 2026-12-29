@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico de oferta cursada</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/historico-de-oferta-cursada/historico-de-oferta-cursada.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Histórico de oferta cursada</h1>
+    <div data-bind="visible: estudiante" class="boxContainer" style="margin-top: 1rem;">
+      <div style="display: grid; gap: 1rem; margin: 1rem;">
+        <h2 data-bind="text: nombre"></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th>Periodo</th>
+              <th>Unidad Curricular</th>
+              <th>Calif.</th>
+              <th>Aprobada</th>
+              <th>Créditos</th>
+              <th>Créditos electivos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ko foreach: estudiante -->
+            <tr>
+              <td data-bind="text: documentoId"></td>
+              <td data-bind="text: periodo"></td>
+              <td data-bind="text: materia"></td>
+              <td data-bind="text: calificacion"></td>
+              <td data-bind="text: (aprobada ? 'S' : 'N')"></td>
+              <td data-bind="text: electiva ? 0 : creditos"></td>
+              <td data-bind="text: electiva ? creditos : 0"></td>
+            </tr>
+            <!-- /ko -->
+          </tbody>
+        </table>
+      </div>
+      <csv-blob params="{csv: csv(), name: csvName()}" style="margin: 1rem;"></csv-blob>
+    </div>
+  </main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>

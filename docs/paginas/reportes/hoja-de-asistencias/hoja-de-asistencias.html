@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja de Asistencias</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/hoja-de-asistencias/hoja-de-asistencias.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Hoja de Asistencias</h1>
+    <form data-bind="submit: report" class="gridForm">
+      <div class="fullWidth">
+        <select style="margin-top: 1rem;" data-bind="
+          optionsCaption: 'Elija una plan de estudios',
+          optionsText: 'nombre', 
+          optionsValue: 'id',
+          options: planes, 
+          value: plan">
+        </select>
+      </div>
+      <div class="fullWidth" data-bind="visible: plan">
+        <select style="margin-top: 1rem;" data-bind="
+          optionsCaption: 'Elija una periodo academico',
+          optionsText: 'nombre', 
+          options: periodos, 
+          value: periodo">
+        </select>
+      </div>
+      <div class="buttonRow" data-bind="if: periodo">
+        <button type="submit" data-bind="disable: estudiantes">Generar</button>
+      </div>
+    </form>
+    <div id='report' data-bind="visible: estudiantes" class="boxContainer" style="margin-top: 1rem;">
+      <div style="display: grid; gap: 1rem; margin: 1rem;">
+        <span>Escuela Nacional de Cine</span>
+        <div style="display: flex; justify-content: space-between;">
+          <span data-bind="text: `Materia: ${$root.materia()?.nombre}`"></span>
+          <span data-bind="text: `Periodo: ${$root.periodo()?.nombre}`"></span>
+        </div>
+        <span>Fecha:</span>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Estudiante</th>
+              <th>Observaciones</th>
+              <th>Correos</th>
+              <th>Telefonos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ko foreach: estudiantes() -->
+            <tr>
+              <td data-bind="text: $index() + 1"></td>
+              <td data-bind="text: documentoId + ' - ' + nombre"></td>
+              <td></td>
+              <td data-bind="text: correos + ','"></td>
+              <td data-bind="text: telefonos + ','"></td>
+            </tr>
+            <!-- /ko -->
+          </tbody>
+        </table>
+      </div>
+      <csv-blob params="{csv: csv(), name: csvName()}" style="margin: 1rem;"></csv-blob>
+    </div>
+  </main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>

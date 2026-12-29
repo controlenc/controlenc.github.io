@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estudiantes</title>
+
+  <script src="../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../css/default.css">
+  <script type="module" src="../../js/main/paginas/persona/estudiantes.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Estudiantes</h1>
+    <div class="navList">
+      <header>
+        <form data-bind="submit: search">
+          <input data-bind="value: query" type="search" name="query" id="query">
+          <input data-bind="checked: archived" type="checkbox" title="Archivados">
+          <button>Buscar</button>
+        </form>
+        <div>
+          <button data-bind="enable: prev, click: goPrev">&lt;</button>
+          <button data-bind="enable: next, click: goNext">&gt;</button>
+        </div>
+        <button data-bind="click: create, visible: canCreate">+</button>
+      </header>
+      <nav>
+        <ul data-bind="foreach: estudiantes">
+          <li>
+            <a data-bind="attr: {'href': 'estudiante.html?estudianteId=' + id}, text: `${nombre} (${documentoId})`"></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <info-dialog></info-dialog>
+  </main>
+</body>
+
+</html>

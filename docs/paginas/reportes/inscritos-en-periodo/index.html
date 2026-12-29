@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscritos en Periodo</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/inscritos-en-periodo/index.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Inscritos en Periodo</h1>
+    <form data-bind="submit: report" class="gridForm">
+      <div class="fullWidth">
+        <select id="oferta" data-bind="
+          optionsCaption: 'Elija una oferta academica',
+          optionsText: 'nombre',
+          optionsValue: 'id',
+          options: ofertas, 
+          value: oferta">
+        </select>
+      </div>
+      <div class="fullWidth" data-bind="visible: oferta">
+        <select style="margin-top: 1rem;" data-bind="
+          optionsCaption: 'Elija una plan de estudios',
+          optionsText: 'nombre', 
+          optionsValue: 'id',
+          options: planes, 
+          value: plan">
+        </select>
+      </div>
+      <div class="fullWidth" data-bind="visible: plan">
+        <select style="margin-top: 1rem;" data-bind="
+          optionsCaption: 'Elija una periodo academico',
+          optionsText: 'nombre', 
+          options: periodos, 
+          value: periodo">
+        </select>
+      </div>
+      <div class="buttonRow" data-bind="if: periodo">
+        <button type="submit" data-bind="disable: niveles">Generar</button>
+      </div>
+    </form>
+    
+    <div data-bind="visible: niveles" class="boxContainer" style="margin-top: 1rem;">
+      <div style="display: grid; gap: 1rem; margin: 1rem;">
+        <span data-bind="text: `${periodo()?.nombre} (${estudiantes()} estudiantes)`"></span>
+        <!-- ko foreach: niveles -->
+        <span data-bind="text: `${nombre} (${estudiantes.length} estudiantes)`" style="margin-top: 1rem;"></span>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Estudiante</th>
+              <th>Estatus</th>
+              <th>Correos</th>
+              <th>Telefonos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- ko foreach: estudiantes -->
+            <tr>
+              <td data-bind="text: nivelIndex"></td>
+              <td data-bind="text: nombre"></td>
+              <td data-bind="text: estatus"></td>
+              <td data-bind="text: `${correos},`"></td>
+              <td data-bind="text: `${telefonos},`"></td>
+            </tr>
+            <!-- /ko -->
+          </tbody>
+        </table>
+        <!-- /ko -->
+        <csv-blob params="{csv: csv(), name: csvName()}"></csv-blob>
+      </div>
+    </div>
+  </main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>

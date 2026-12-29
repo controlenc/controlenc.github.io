@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico de oferta cursada</title>
+
+  <script src="../../../js/extern/knockout-3.5.3.min.js"></script>
+  <link rel="stylesheet" href="../../../css/default.css">
+  <script type="module" src="../../../js/main/paginas/reportes/historico-de-oferta-cursada/index.js"></script>
+</head>
+
+<body>
+  <header><main-nav params="root: $root"></main-nav></header>
+  <main>
+    <h1>Histórico de oferta cursada</h1>
+    <div class="navList">
+      <header>
+        <form data-bind="submit: search">
+          <input data-bind="value: query" type="search" name="query" id="query">
+          <input data-bind="checked: archived" type="checkbox" title="Archivados">
+          <button>Buscar</button>
+        </form>
+        <div>
+          <button data-bind="enable: prev, click: goPrev">&lt;</button>
+          <button data-bind="enable: next, click: goNext">&gt;</button>
+        </div>
+      </header>
+      <nav>
+        <ul data-bind="foreach: estudiantes">
+          <li>
+            <a
+              data-bind="attr: {'href': `./historico-de-oferta-cursada.html?estudianteId=${id}`}, text: `${nombre} (${documentoId})`">
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+  <info-dialog></info-dialog>
+  <confirm-dialog></confirm-dialog>
+</body>
+
+</html>
